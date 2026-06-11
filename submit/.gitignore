@@ -1,0 +1,22 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (credenciais, tokens)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build / output
+dist/
+build/
+
+# Sistema
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
