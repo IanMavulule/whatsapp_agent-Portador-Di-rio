@@ -69,7 +69,7 @@ app.post("/webhook", async (req, res) => {
       case "CALL_CENTER":
         await enviarResposta(
           from,
-          "A tua conversa já foi encaminhada. A nossa equipa entrará em contacto em breve. 🙏\n📞 +258 84 120 8151"
+          "A"
         );
         break;
     }

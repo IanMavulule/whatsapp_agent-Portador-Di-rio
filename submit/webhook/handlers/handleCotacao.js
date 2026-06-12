@@ -7,7 +7,7 @@ import { handleCallCenter } from "./handleCallCenter.js";
 export async function     handleCotacao(from, nome, texto) {
   try {
     const session   = getSession(from);
-    const historico = session?.chatHistory ?? [];
+    const historico = (session?.chatHistory ?? []).slice(-6);
     const pergunta  = `Cotação pedida pelo cliente: ${texto}`;
 
     const resposta = await agente(pergunta, historico);
@@ -18,11 +18,10 @@ export async function     handleCotacao(from, nome, texto) {
     }
 
     historico.push(
-      { role: "user",  parts: [{ text: pergunta }] },
-      { role: "model", parts: [{ text: resposta }] }
+      { role: "user",      content: pergunta },
+      { role: "assistant", content: resposta }
     );
 
-    // move to AGENTE so follow-up questions are handled naturally
     setSession(from, { state: "AGENTE", chatHistory: historico });
     await enviarResposta(from, resposta);
   } catch (err) {
