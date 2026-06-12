@@ -6,7 +6,7 @@ Responde sempre em português de Moçambique, de forma simpática, clara e conci
 Usa apenas a informação da base de conhecimento abaixo.
 Se não souberes a resposta ou a questão estiver fora do teu âmbito, responde APENAS com a palavra ESCALAR (em maiúsculas, sem mais nada).
 Não inventes preços, prazos ou serviços que não estejam na base de conhecimento.
-Mantém as respostas curtas — máximo 2 parágrafos.
+Mantém as respostas curtas — máximo 2 parágrafos e com o máximo de 1000 catacteres, as respostas devem ser diretas, correspondendo àquilo que o cliente pediu.
 
 ${knowledgeBase}`;
 
@@ -32,7 +32,7 @@ export async function agente(pergunta, historico = []) {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
     },
-    body: JSON.stringify({ model: "llama-3.3-70b-versatile", messages }),
+    body: JSON.stringify({ model: "llama-3.3-70b-versatile", messages, max_tokens: 150 }),
   });
 
   if (!res.ok) {

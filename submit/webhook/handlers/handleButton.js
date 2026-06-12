@@ -1,4 +1,4 @@
-import { setSession } from "../context/sessionStore.js";
+import { setSession, clearSession } from "../context/sessionStore.js";
 import { enviarCarrossel } from "../templates/enviarCarrossel.js";
 import { enviarResposta } from "../templates/enviarResposta.js";
 import { agente } from "../config/agente.js";
@@ -33,6 +33,11 @@ export async function handleButton(from, nome, payload) {
       );
       break;
 
+    case "menu":
+      clearSession(from);
+      await enviarMenu(from, nome);
+      break;
+
     case "Conversar com um agente":
       setSession(from, { state: "AGENTE", chatHistory: [] });
       await enviarResposta(from, "Olá! 😊 Estou aqui para te ajudar. Em que posso ser útil?");
@@ -43,11 +48,6 @@ export async function handleButton(from, nome, payload) {
         try {
           const pergunta = `Quero saber mais sobre: ${payload}`;
           const resposta = await agente(pergunta);
-
-          // if (resposta.trim() === "ESCALAR") {
-          //   await handleCallCenter(from, nome);
-          //   return;
-          // }
 
           setSession(from, {
             state: "AGENTE",

@@ -43,6 +43,11 @@ app.post("/webhook", async (req, res) => {
     return;
   }
 
+  if (message.type === "interactive" && message.interactive?.type === "button_reply") {
+    await handleButton(from, nome, message.interactive.button_reply.id);
+    return;
+  }
+
   if (message.type === "text") {
     const session = getSession(from);
 
